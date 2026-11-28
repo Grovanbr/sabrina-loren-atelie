@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<!--
+  Sabrina Loren Ateliê | site oficial
+  Desenvolvido pela Grovan | https://grovan.com.br
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabrina Loren Ateliê</title>
+<meta name="description" content="Bolsas e mochilas personalizadas, feitas do zero à mão, com costura e bordado sob encomenda.">
+<meta name="author" content="Cristian Araujo | Grovan">
+<meta name="designer" content="Grovan | grovan.com.br">
+<link rel="author" href="humans.txt">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* VOICE: caloroso e vibrante, ateliê de bolsas sob encomenda; dá vontade de pedir.
+   IDEA: a mesa do ateliê: a bolsa nasce na sua frente, na cor e com o nome que você escolher.
+   PICTURE: bolsas 3D (three.js) com couro, alças, zíper dourado e bordado; a vitrine usa as mesmas bolsas renderizadas até chegarem as fotos.
+   COLOUR and TYPE: framboesa dominante nas faixas e botões, rosado claro de fundo, berinjela de apoio, mostarda nas costuras; Cormorant (o monograma) + Manrope + Great Vibes no bordado.
+   LAYOUT: menu com páginas próprias (Início, Sobre, Bolsas, Personalize, Como encomendar, Dúvidas, Encomendar); WhatsApp flutuante discreto. */
+:root{color-scheme:light;
+--bg:#fff5f3;--ink:#2d1522;--soft:#7a5966;--blush:#ffe4ea;--card:#ffffff;--line:#f4cfd9;
+--rose:#d6336c;--on-rose:#fff;--accent:#d6336c;--gold:#f0a52c;--deep:#5b2a9c}
+:root[data-modo=escuro]{color-scheme:dark;--bg:#140d1f;--ink:#f8eefc;--soft:#c6b4da;--blush:#1f1530;--card:#1d1429;--line:#38275199;--rose:#ff5c9a;--on-rose:#fff;--accent:#ff8ab8;--gold:#f5b94a;--deep:#3a1f6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;transition:background-color .3s,color .3s}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,66px)}h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:24px}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--accent)}
+p{margin:0}.lead{font-size:17px;color:var(--soft);max-width:36em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(44px,6vw,96px) max(5vw,16px)}
+.mono{fill:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--rose);background:var(--rose);color:var(--on-rose);font:700 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px -12px color-mix(in srgb,var(--rose) 80%,transparent)}
+.btn.ghost{background:transparent;color:var(--rose);box-shadow:none}
+.btn:hover{filter:brightness(1.12)}.btn.ghost:hover{background:var(--rose);color:var(--on-rose);filter:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+/* menu */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{position:relative;display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;flex:none}
+.brand svg{width:34px;height:38px}
+.links{display:flex;gap:2px 16px;margin-left:auto;flex-wrap:wrap;font-size:15px}
+.links a{text-decoration:none;padding:10px 2px;color:var(--soft);white-space:nowrap}.links a:hover{color:var(--ink)}
+.links a[aria-current=page]{color:var(--rose);font-weight:700}
+.ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.ic svg{width:20px;height:20px}.sol{display:none}[data-modo=escuro] .sol{display:block}[data-modo=escuro] .lua{display:none}
+#menu{display:none}
+/* páginas */
+.view[hidden]{display:none}
+.view{animation:entra .35s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+/* início */
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{margin:20px 0 28px}
+.slot{display:grid;gap:18px}
+.stage{position:relative;aspect-ratio:1/.9;border-radius:28px;background:radial-gradient(110% 90% at 50% 25%,#ff86ab,#d6336c 55%,#9e1f4f);overflow:hidden;box-shadow:0 30px 60px -30px #9e1f4f;touch-action:pan-y;cursor:grab}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.hint{position:absolute;left:18px;bottom:14px;font-size:13px;color:#fff}
+.noGL{position:absolute;inset:0;display:none;place-items:center;color:#fff;text-align:center;padding:24px}
+.stage.off .noGL{display:grid}
+.controls{display:grid;gap:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>span{font-size:14px;color:var(--soft);width:7.5em}
+.compact .full-only{display:none}
+.sw{width:40px;height:40px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Manrope,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--rose);color:var(--on-rose);border-color:var(--rose)}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;min-height:46px;width:100%}
+.row input{flex:1;max-width:280px}
+.strip{background:linear-gradient(135deg,#e0416f,#b8245a);color:#fff;border-radius:28px;padding:clamp(28px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.strip h2 em{color:#fff}.strip .btn{background:#fff;color:#b8245a;border-color:#fff}.strip .btn.ghost{background:transparent;color:#fff}
+/* faixa de fotos */
+.marquee{overflow:hidden;padding:6px 0 0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:16px;width:max-content;animation:passa 45s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track a{flex:none;width:clamp(150px,18vw,210px);aspect-ratio:4/5;border-radius:20px;overflow:hidden;box-shadow:0 14px 30px -18px rgba(120,20,60,.5)}
+.track img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.track a:hover img{transform:scale(1.07)}
+@keyframes passa{to{transform:translateX(calc(-50% - 8px))}}
+/* vitrine */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;perspective:1200px}
+.card{background:var(--card);border-radius:22px;border:1px solid var(--line);overflow:hidden;transition:transform .25s ease,box-shadow .25s}
+.card:hover{box-shadow:0 24px 50px -24px rgba(120,20,60,.4)}
+.ph{aspect-ratio:4/5;position:relative;overflow:hidden;background:linear-gradient(#fff7f8,#ffdbe4)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}.card:hover .ph img{transform:scale(1.06)}
+.badge{position:absolute;left:12px;top:12px;z-index:1;background:rgba(255,255,255,.92);color:#b8245a;font:700 12px Manrope,sans-serif;padding:6px 10px;border-radius:999px}
+.ph.wait::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6),transparent 70%);background-size:200% 100%;animation:brilho 1.2s infinite}
+@keyframes brilho{from{background-position:150% 0}to{background-position:-50% 0}}
+.card .tx{padding:16px 18px 20px}.card .tx p{color:var(--soft);font-size:15px;margin-top:6px}
+.card .tx .btn{margin-top:14px;min-height:42px;font-size:14px}
+.tag{font-size:13px;color:var(--accent);font-weight:700}
+.note{font-size:13px;color:var(--soft);margin-top:16px}
+/* sobre */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about .lead+.lead{margin-top:14px}
+.portrait{aspect-ratio:4/5;border-radius:28px;overflow:hidden;position:relative;background:radial-gradient(100% 80% at 50% 30%,#ff86ab,#d6336c 60%,#9e1f4f);display:grid;place-items:center;color:#fff}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait svg{width:42%;height:auto}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(36px,5vw,64px)}
+.values div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:0 0 24px;overflow:hidden}.values img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:18px;border-bottom:4px solid var(--gold)}.values h3,.values p{padding:0 24px}
+.values p{color:var(--soft);font-size:15px;margin-top:8px}
+/* como encomendar */
+.process{background:linear-gradient(135deg,#8a4fd6,#5b2a9c 60%,#45207a);color:#fff1f5;border-radius:28px;padding:clamp(28px,5vw,56px);margin-top:32px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}
+.steps::before{content:"";position:absolute;top:11px;left:6px;right:6px;border-top:2px dashed var(--gold)}
+.step{position:relative;padding-top:40px}
+.step::before{content:"";position:absolute;top:2px;left:0;width:20px;height:20px;border-radius:50%;background:#6d36b5;border:2px solid var(--gold)}
+.step h3{margin-bottom:8px}.step p{color:#eadcfb;font-size:15px}
+/* dúvidas */
+.faq{max-width:820px;margin-top:28px;display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 20px}
+summary{cursor:pointer;list-style:none;padding:18px 32px 18px 0;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:12px;font:400 26px Manrope;color:var(--rose)}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);padding-bottom:18px}
+/* encomendar */
+.order{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);background:linear-gradient(135deg,#e0416f,#b8245a);color:#fff;border-radius:28px;padding:clamp(24px,5vw,56px)}
+.order .lead{color:#ffe0ea}.order h1 em{color:#fff}
+.order input,.order select,.order textarea{background:#fff;color:#2d1522;border-color:transparent}
+.order .btn{background:#fff;color:#b8245a;border-color:#fff;box-shadow:0 10px 24px -12px #5a0f2c}.order .btn.ghost{background:transparent;color:#fff}
+.order :focus-visible{outline-color:#fff}
+.contatos{display:grid;gap:10px;margin-top:24px}
+.contatos a{color:#fff}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.full{grid-column:1/-1}
+textarea{min-height:110px;resize:vertical}
+.out{grid-column:1/-1;display:none;background:rgba(255,255,255,.16);border-radius:16px;padding:16px;font-size:15px;white-space:pre-wrap}
+.out.on{display:block}
+/* whatsapp */
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;height:48px;padding:0 12px;border-radius:999px;background:var(--card);color:#1f9d55;border:1px solid var(--line);box-shadow:0 8px 22px -12px rgba(0,0,0,.4);text-decoration:none;font:700 14px Manrope,sans-serif;opacity:.92}
+.wa svg{width:24px;height:24px;flex:none}
+.wa span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .3s,margin .3s;color:var(--ink)}
+.wa:hover,.wa:focus-visible{opacity:1}.wa:hover span,.wa:focus-visible span{max-width:140px;margin-left:8px}
+footer{border-top:1px solid var(--line);margin-top:clamp(40px,6vw,80px)}
+footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center;padding:28px max(5vw,16px) 84px;font-size:15px;color:var(--soft)}
+footer .brand{color:var(--ink)}
+.social{display:flex;gap:8px;flex-wrap:wrap}
+.social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--rose);transition:background .2s,color .2s,transform .2s}
+.social a:hover{background:var(--rose);color:var(--on-rose);transform:translateY(-2px)}
+.social svg{width:22px;height:22px}
+.social.light a{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}.social.light a:hover{background:#fff;color:#b8245a}
+.credito{width:100%;font-size:13px;padding-top:14px;border-top:1px solid var(--line)}.credito a{color:var(--rose);font-weight:700;text-decoration:none}.credito a:hover{text-decoration:underline}footer .links{margin-left:0}
+@media(max-width:1080px){#menu{display:grid}nav .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:6px max(5vw,16px) 14px}
+ nav.open .links{display:flex}nav .links a{font-size:17px;padding:12px 0}.modo{margin-left:auto}}
+@media(max-width:900px){.hero,.order,.about{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}.values{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.steps,form{grid-template-columns:minmax(0,1fr)}.row>span{width:100%}.portrait{aspect-ratio:1/1}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.marquee{overflow-x:auto}.view,.ph.wait::after{animation:none}.card,.wa span{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="sl" viewBox="300 265 600 670"><path class="mono" fill-rule="evenodd" d="M904 888C906 886 906 886 906 872C906 860 906 858 904 856C903 854 902 853 899 854C895 854 888 857 882 860C879 861 873 862 867 863C861 865 855 866 853 867C848 869 834 871 819 873C813 873 805 874 802 875C798 876 791 877 786 878C773 879 588 880 586 879C584 878 584 876 584 847C583 813 584 809 588 808C589 808 594 807 599 807C605 807 609 806 613 804C616 803 623 801 628 801C634 800 638 799 641 797C644 795 649 794 653 793C657 792 662 790 664 788C666 787 670 785 673 784C675 783 678 781 679 780C680 779 683 778 686 777C688 775 692 773 695 771C707 761 710 758 717 751C722 747 726 742 727 740C728 738 730 736 732 734C733 732 735 729 736 727C737 725 739 722 740 720C741 718 743 713 745 710C746 707 747 703 748 702C749 701 751 696 752 688C753 682 754 673 755 669C757 661 756 639 754 632C753 630 753 626 753 622C753 615 751 606 748 602C747 600 745 595 744 592C743 588 741 584 740 583C739 582 737 579 736 576C734 573 729 567 721 559C709 547 699 540 689 535C686 534 682 532 681 531C679 529 676 528 673 527C670 526 665 524 663 523C661 522 656 520 651 519C647 517 642 516 640 515C638 514 632 512 627 511C621 510 616 509 615 509C612 507 597 504 593 504C588 504 586 503 585 500C583 497 583 436 585 423C585 415 586 412 589 406C596 391 596 391 568 391C543 391 542 391 543 397C543 399 545 404 546 408C551 417 551 416 551 457C551 485 551 494 550 495C548 496 540 496 532 495C529 494 524 494 520 494C517 494 513 493 511 492C509 491 499 489 488 488C478 487 467 485 466 484C464 484 455 482 447 480C439 478 431 476 430 475C428 474 423 473 419 472C415 470 411 469 410 468C408 467 405 465 402 463C399 462 396 460 396 459C395 458 393 457 390 455C388 454 386 452 384 450C383 449 381 446 380 445C379 444 377 442 377 440C377 439 375 434 373 431C368 419 368 406 374 388C376 383 379 376 381 373C389 361 404 347 412 343C413 342 416 341 417 340C418 339 421 337 423 337C424 336 428 334 431 332C433 331 438 329 441 328C444 327 448 326 449 324C451 323 457 321 468 319C472 319 479 317 483 316C490 313 491 313 519 313C553 312 572 313 576 316C577 317 584 319 591 320C599 321 605 322 608 324C611 325 615 327 618 327C621 328 625 330 628 331C630 332 634 334 637 335C639 336 643 338 646 339C648 341 652 343 655 344C664 349 681 362 693 374C698 378 699 378 701 377C705 376 708 373 711 367C712 364 714 361 716 360C719 357 720 353 719 348C718 346 717 345 713 343C710 342 707 340 707 339C706 338 703 337 701 336C698 334 694 332 692 331C690 330 686 328 682 327C678 326 673 324 670 323C668 322 662 320 657 319C652 317 646 316 643 315C640 313 632 312 624 311C617 309 608 308 605 306C595 303 575 302 534 302C491 302 476 303 468 307C465 309 459 310 454 311C449 311 445 313 441 314C438 316 434 318 431 319C428 319 423 321 421 323C419 324 415 326 413 327C411 327 407 329 405 331C403 332 400 334 398 335C396 336 393 338 391 340C389 341 387 343 386 343C384 343 360 368 359 371C359 373 357 376 355 379C353 382 351 386 351 390C350 393 349 398 347 400C345 406 345 421 348 433C352 451 353 454 355 456C355 457 357 460 359 463C364 472 385 492 395 496C397 496 400 498 403 500C405 501 410 503 413 504C416 505 420 507 422 508C425 510 430 512 435 512C440 513 446 515 448 516C450 518 456 519 465 520C473 522 482 523 485 525C489 526 499 527 508 529C517 530 527 532 532 533C536 534 541 535 543 535C545 535 547 535 549 536L551 538L551 576C551 610 551 614 549 616L548 618L540 616C536 614 531 612 529 611C527 610 523 608 520 607C517 606 513 604 511 603C509 602 503 601 498 599C493 598 486 596 483 595C471 589 422 588 398 592C385 594 360 605 353 612C351 614 349 616 347 618C341 623 337 629 335 633C334 636 333 639 332 640C326 645 324 677 328 697C329 705 336 723 340 727C341 729 343 731 343 732C343 733 345 736 354 746C357 749 360 752 360 753C361 755 364 757 368 760C371 762 374 764 374 765C374 765 375 766 378 767C380 768 383 770 384 771C386 773 389 775 391 776C392 776 396 778 399 780C402 782 406 784 408 785C411 785 415 787 418 788C420 789 425 791 429 793C433 794 438 795 441 797C443 798 448 799 452 800C456 800 463 802 469 804C474 805 479 807 481 807C487 808 513 810 530 810C539 810 547 810 548 810C549 811 551 816 551 821C551 824 551 835 551 846C550 865 550 865 547 872C543 879 542 885 543 888C545 890 570 890 746 890C894 890 901 889 904 888ZM522 799C512 798 501 797 496 795C494 794 488 792 483 791C478 790 471 788 468 786C465 785 459 783 456 783C452 782 449 781 448 779C446 778 443 776 440 775C437 774 434 773 433 772C433 771 430 769 427 768C424 766 419 764 417 762C415 760 413 759 412 759C410 759 386 736 384 732C383 731 381 728 379 726C373 719 369 713 367 707C365 703 363 698 362 695C360 690 360 687 360 672C360 653 361 648 365 643C365 641 367 638 367 636C369 632 374 625 382 617C387 612 390 611 395 609C399 607 404 605 406 604C414 598 451 598 463 604C466 605 471 607 474 608C477 608 482 610 485 612C488 614 491 616 491 616C492 616 494 617 497 619C499 621 503 623 505 624C507 624 510 626 512 628C514 630 516 632 517 632C518 632 519 633 521 634C522 636 526 638 529 640C532 641 535 643 535 644C535 645 538 647 542 650C546 652 549 655 550 656C552 659 551 798 549 799C548 799 536 800 522 799ZM587 796C584 794 584 787 584 735C584 673 583 677 594 679C597 680 603 682 608 683C622 688 631 687 646 681C655 678 660 674 668 664C671 660 672 657 671 653C669 650 668 650 662 653C653 657 627 656 617 651C614 650 609 648 606 647C603 646 599 645 597 643C595 642 591 640 589 640C587 639 585 638 585 636C584 635 584 619 584 590C584 549 584 546 586 544C587 543 588 543 589 543C594 543 612 546 618 548C621 549 629 551 634 552C639 553 644 555 646 556C648 557 653 558 657 560C661 561 667 563 670 565C673 566 677 568 679 569C683 571 693 577 700 583C707 588 720 601 720 603C720 604 721 606 723 608C725 611 730 621 733 633C735 640 736 667 735 679C733 689 726 712 723 716C722 718 720 721 720 723C719 725 717 728 715 731C705 742 699 749 697 751C696 751 694 753 693 754C692 755 689 758 686 759C683 761 681 763 681 764C681 764 678 766 676 767C673 768 670 770 668 771C666 772 662 774 660 775C657 777 654 778 653 779C652 780 647 782 643 783C639 784 633 786 630 787C627 789 621 790 617 791C613 791 605 793 599 795C591 797 588 797 587 796Z"/></symbol></defs></svg>
+
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#sl"/></svg>Sabrina Loren</a>
+  <div class="links" id="links">
+    <a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#bolsas">Bolsas</a><a href="#personalize">Personalize</a><a href="#como-encomendar">Como encomendar</a><a href="#duvidas">Dúvidas</a><a href="#encomendar">Encomendar</a>
+  </div>
+  <button class="ic modo" id="modo" type="button" aria-label="Alternar modo claro e escuro" title="Claro / escuro"><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+  <button class="ic" id="menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></nav>
+
+<main>
+<!-- ============ INÍCIO ============ -->
+<div class="view" data-view="inicio" data-title="Sabrina Loren Ateliê">
+  <section class="band"><div class="wrap hero">
+    <div>
+      <h1>Bolsas feitas do zero, à mão, <em>com o seu nome</em>.</h1>
+      <p class="lead">Cada bolsa é costurada e bordada sob encomenda no ateliê. Você conta a ideia, eu desenho, corto, costuro e bordo para ser só sua.</p>
+      <div class="cta"><a class="btn" href="#encomendar">Encomendar a minha bolsa</a><a class="btn ghost" href="#personalize">Personalizar em 3D</a></div>
+    </div>
+    <div class="slot compact" data-slot></div>
+  </div></section>
+  <section style="padding:0 0 clamp(36px,5vw,64px)"><div class="marquee" aria-label="Fotos de peças feitas no ateliê"><div class="track" id="track"></div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="head"><div><h2>Bolsas em destaque</h2><p class="lead" style="margin-top:10px">Algumas peças que já saíram do ateliê.</p></div><a class="btn ghost" href="#bolsas">Ver todas as bolsas</a></div>
+    <div class="grid" id="destaques"></div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap strip">
+    <h2>Tem uma ideia de bolsa? <em>Vamos criar juntas.</em></h2>
+    <div class="cta"><a class="btn" href="#encomendar">Encomendar</a><a class="btn ghost" href="#como-encomendar">Como funciona</a></div>
+  </div></section>
+</div>
+
+<!-- ============ SOBRE ============ -->
+<div class="view" data-view="sobre" data-title="Sobre | Sabrina Loren Ateliê" hidden>
+  <section class="band"><div class="wrap">
+    <div class="about">
+      <div>
+        <h1>Cada bolsa começa <em>com uma conversa</em>.</h1>
+        <p class="lead" style="margin-top:22px">Sou a Sabrina. Antes de qualquer linha, quero saber para quem é a bolsa, como ela vai ser usada e que nome ou desenho vai levar.</p>
+        <p class="lead">Depois vêm o molde, o corte, a costura e o bordado, tudo feito à mão, do zero. Não trabalho com estoque: cada peça é pensada para quem vai usar, e por isso nenhuma sai igual à outra.</p>
+        <div class="cta" style="margin-top:28px"><a class="btn" href="#encomendar">Encomendar a minha bolsa</a><a class="btn ghost" href="#bolsas">Ver bolsas</a></div>
+      </div>
+      <div class="portrait" id="retrato"><svg viewBox="0 0 60 67" aria-hidden="true"><use href="#sl" width="60" height="67"/></svg></div>
+    </div>
+    <div class="values">
+      <div><img src="fotos/detalhe-maquina.jpg" alt="Bordado sendo feito na máquina do ateliê" loading="lazy"><h3>Do zero</h3><p>Molde, corte e costura começam só depois que você aprova a ideia.</p></div>
+      <div><img src="fotos/detalhe-ziper.jpg" alt="Acabamento do zíper e da costura" loading="lazy"><h3>À mão</h3><p>Costura e bordado feitos no ateliê, com acabamento caprichado em cada detalhe.</p></div>
+      <div><img src="fotos/detalhe-bordado.jpg" alt="Nome bordado em letra cursiva" loading="lazy"><h3>Só sua</h3><p>Modelo, cores, nome e detalhes escolhidos por você. Não existe outra igual.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ BOLSAS ============ -->
+<div class="view" data-view="bolsas" data-title="Bolsas | Sabrina Loren Ateliê" hidden>
+  <section class="band"><div class="wrap">
+    <div class="head">
+      <div><h1>Bolsas que já saíram <em>do ateliê</em></h1><p class="lead" style="margin-top:14px">Cada uma foi feita sob encomenda. Use como inspiração e peça a sua, no modelo e na cor que quiser.</p></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note" id="note" hidden>Algumas imagens são ilustrações em 3D até a foto real da peça entrar.</p>
+  </div></section>
+</div>
+
+<!-- ============ PERSONALIZE ============ -->
+<div class="view" data-view="personalize" data-title="Personalize | Sabrina Loren Ateliê" hidden>
+  <section class="band"><div class="wrap hero">
+    <div>
+      <h1>Monte a <em>sua bolsa</em></h1>
+      <p class="lead">Escolha o modelo, a cor, a linha do bordado e o nome. É uma prévia para a gente conversar: a peça final é feita sob medida, com todos os detalhes combinados com você.</p>
+      <div class="cta"><button class="btn" type="button" id="querEssa">Quero encomendar esta</button></div>
+    </div>
+    <div class="slot" data-slot></div>
+  </div></section>
+</div>
+
+<!-- ============ COMO ENCOMENDAR ============ -->
+<div class="view" data-view="como-encomendar" data-title="Como encomendar | Sabrina Loren Ateliê" hidden>
+  <section class="band"><div class="wrap">
+    <h1>Como nasce a <em>sua encomenda</em></h1>
+    <p class="lead" style="margin-top:14px">Do primeiro contato até a bolsa pronta, você acompanha e aprova cada etapa.</p>
+    <div class="process"><div class="steps">
+      <div class="step"><h3>Você conta a ideia</h3><p>Pelo WhatsApp, pelo direct ou pelo formulário: o modelo, para quem é, a ocasião e o nome ou frase.</p></div>
+      <div class="step"><h3>Escolhemos juntas</h3><p>Tecido, cor, alças, forro e o desenho do bordado. Você aprova o orçamento e o prazo antes de eu começar.</p></div>
+      <div class="step"><h3>Costura à mão</h3><p>A bolsa é cortada, costurada e bordada do zero, uma de cada vez, com acabamento caprichado.</p></div>
+      <div class="step"><h3>Chega até você</h3><p>Embalada com carinho, pronta para usar ou para presentear. A entrega é combinada direto comigo.</p></div>
+    </div></div>
+    <div class="cta" style="margin-top:28px"><a class="btn" href="#encomendar">Começar a minha encomenda</a><a class="btn ghost" href="#duvidas">Ver dúvidas</a></div>
+  </div></section>
+</div>
+
+<!-- ============ DÚVIDAS ============ -->
+<div class="view" data-view="duvidas" data-title="Dúvidas | Sabrina Loren Ateliê" hidden>
+  <section class="band"><div class="wrap">
+    <h1>Dúvidas <em>frequentes</em></h1>
+    <div class="faq">
+      <details open><summary>Quanto custa uma bolsa personalizada?</summary><p>Cada bolsa é orçada à parte, porque o valor depende do modelo, do tamanho, do material e do bordado. Mande a sua ideia que eu passo o orçamento.</p></details>
+      <details><summary>Quanto tempo demora para ficar pronta?</summary><p>Depende do modelo e das encomendas que estão na fila. O prazo é combinado no orçamento, antes de começar. Se for para uma data especial, avise logo no primeiro contato.</p></details>
+      <details><summary>Posso mandar uma foto de referência?</summary><p>Pode e ajuda muito. Mande fotos de modelos que você gosta, cores, desenhos ou até um rascunho, que a gente adapta para a sua bolsa.</p></details>
+      <details><summary>Dá para escolher cor, tecido e bordado?</summary><p>Sim, essa é a ideia. Modelo, cor, alças, forro, linha e desenho do bordado são escolhidos com você.</p></details>
+      <details><summary>O que pode ser bordado?</summary><p>Nome, iniciais, uma data, uma frase curta ou um desenho, como flores, laços e borboletas. A gente vê juntas o que fica melhor no tamanho da bolsa.</p></details>
+      <details><summary>Como recebo a minha bolsa?</summary><p>A forma de entrega é combinada direto comigo no momento da encomenda.</p></details>
+    </div>
+    <div class="cta" style="margin-top:28px"><a class="btn" href="#encomendar">Encomendar</a><a class="btn ghost wa-link" href="#encomendar">Perguntar no WhatsApp</a></div>
+  </div></section>
+</div>
+
+<!-- ============ ENCOMENDAR ============ -->
+<div class="view" data-view="encomendar" data-title="Encomendar | Sabrina Loren Ateliê" hidden>
+  <section class="band"><div class="wrap order">
+    <div>
+      <h1>Vamos montar <em>a sua bolsa?</em></h1>
+      <p class="lead" style="margin:16px 0 0">Preencha o que já souber. A mensagem fica pronta para você enviar, e o resto a gente acerta conversando.</p>
+      <div class="contatos">
+        <a class="wa-link" href="#encomendar">Falar no WhatsApp</a>
+        <a href="https://ig.me/m/sabrinalorenatelier">Direct no Instagram @sabrinalorenatelier</a>
+        <a href="tel:+5548991719233">(48) 99171-9233</a>
+        <div class="social light" aria-label="Redes sociais"></div>
+      </div>
+      <svg width="110" height="124" style="color:#fff;margin-top:28px" aria-hidden="true"><use href="#sl"/></svg>
+    </div>
+    <form id="form" novalidate>
+      <label>Seu nome<input id="f-nome" autocomplete="name"></label>
+      <label>Modelo<select id="f-peca"><option>Bolsa de mão</option><option>Bolsa tiracolo</option><option>Mochila maternidade</option><option>Bolsa sling</option><option>Bolsa de viagem</option><option>Frasqueira</option><option>Necessaire</option><option>Outra ideia</option></select></label>
+      <label>Nome ou frase para bordar<input id="f-bordado"></label>
+      <label>Cor preferida<input id="f-cor"></label>
+      <label class="full">Ocasião e para quando<input id="f-quando" placeholder="Ex.: chá de bebê em março"></label>
+      <label class="full">Detalhes<textarea id="f-det" placeholder="Tamanho, desenho do bordado, quem vai ganhar..."></textarea></label>
+      <div class="full cta"><button class="btn" type="submit" id="send">Enviar pelo WhatsApp</button><a class="btn ghost" id="ig" href="https://ig.me/m/sabrinalorenatelier">Abrir o direct</a></div>
+      <div class="out" id="out" aria-live="polite"></div>
+    </form>
+  </div></section>
+</div>
+</main>
+
+<!-- estúdio 3D (vai para o espaço da página aberta) -->
+<div id="studio" class="slotted" style="display:grid;gap:18px">
+  <div class="stage" id="stage" aria-label="Bolsa em 3D com o nome bordado; arraste para girar">
+    <div class="noGL"><svg width="120" height="134" aria-hidden="true"><use href="#sl"/></svg></div>
+    <span class="hint">Arraste para girar</span>
+  </div>
+  <div class="controls" aria-label="Personalize a bolsa">
+    <div class="row full-only"><span>Modelo</span><div class="row" id="modelos"></div></div>
+    <div class="row"><span>Cor da bolsa</span><div class="row" id="sws"></div></div>
+    <div class="row full-only"><span>Linha</span><div class="row" id="linhas"></div></div>
+    <div class="row"><span>Nome bordado</span><input id="nome3d" maxlength="14" value="Helena" aria-label="Nome para bordar na bolsa"></div>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#sl"/></svg>Sabrina Loren Ateliê</a>
+  <div class="social" aria-label="Redes sociais"></div>
+  <span style="margin-left:auto">Bolsas feitas à mão, peça por peça.</span>
+  <span class="credito">Desenvolvido pela <a href="https://grovan.com.br">Grovan</a></span>
+</div></footer>
+
+<a class="wa wa-link" id="wa" href="#encomendar" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1.1-3.6A8 8 0 1 1 8.4 18.6z"/><path d="M9.2 8.6c.3-.6.8-.6 1-.2l.6 1.4c.1.3 0 .5-.2.7l-.4.4c.4.9 1.2 1.8 2.2 2.3l.4-.4c.2-.2.5-.3.7-.2l1.4.6c.4.2.4.7-.1 1.1-.6.5-1.5.7-2.4.3a7 7 0 0 1-3.6-3.7c-.3-.9-.1-1.7.4-2.3z" fill="currentColor" stroke="none"/></svg><span>Fale comigo</span></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* Desenvolvido pela Grovan | https://grovan.com.br */
+/* ===== CONFIGURAÇÃO ===== */
+const WHATSAPP = '48991719233';   // número da Sabrina com DDD, só números
+const REDES=[ // links do linktree dela
+ ['WhatsApp','https://wa.me/5548991719233','<path d="M4.5 19.5l1.1-3.6A8 8 0 1 1 8.4 18.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.6c.3-.6.8-.6 1-.2l.6 1.4c.1.3 0 .5-.2.7l-.4.4c.4.9 1.2 1.8 2.2 2.3l.4-.4c.2-.2.5-.3.7-.2l1.4.6c.4.2.4.7-.1 1.1-.6.5-1.5.7-2.4.3a7 7 0 0 1-3.6-3.7c-.3-.9-.1-1.7.4-2.3z" fill="currentColor"/>'],
+ ['Instagram','https://www.instagram.com/sabrinalorenatelier','<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/>'],
+ ['TikTok','https://www.tiktok.com/@sabrinalorenatelier','<path d="M14 3.5v11a3.6 3.6 0 1 1-3.6-3.6M14 3.5c.5 2.7 2.4 4.4 5.2 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>'],
+ ['YouTube','https://youtube.com/@sabrinalorenatelier','<path fill-rule="evenodd" fill="currentColor" d="M6.5 5h11A4.5 4.5 0 0 1 22 9.5v5a4.5 4.5 0 0 1-4.5 4.5h-11A4.5 4.5 0 0 1 2 14.5v-5A4.5 4.5 0 0 1 6.5 5zM10 9v6l5.2-3z"/>'],
+ ['Kwai','https://k.kwai.com/u/@sabrinalorenatelier/GdXChSvB','<rect x="3" y="7.5" width="11.5" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14.5 11.2l5.5-3v9.6l-5.5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="4.8" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="11" cy="4.8" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/>'],
+ ['Linktree','https://linktr.ee/sabrinalorenatelier','<path d="M12 13.5V21M12 3v8M4.8 6.8 12 11l7.2-4.2M4.8 15.2 12 11l7.2 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>']
+];
+const redesHTML=REDES.map(([n,u,ic])=>`<a href="${u}" aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></a>`).join('');
+document.querySelectorAll('.social').forEach(el=>el.innerHTML=redesHTML);
+
+/* Bolsas da vitrine. Para usar foto real, coloque o arquivo em fotos/ com o nome de "f". */
+const BOLSAS=[
+ {f:'bolsa-maternidade-lilas.jpg',t:'Bolsa maternidade G',c:'Maternidade',d:'Lilás, com laço de gorgorão, alça personalizada e coração de flores bordado com a inicial.',m:'viagem',col:'#c5b5d6',n:'H',mot:'brasao'},
+ {f:'bolsa-marinho-alcas-listradas.jpg',t:'Bolsa de mão com inicial',c:'Bolsas',d:'Azul-marinho, alças listradas, alça transversal com ferragens douradas e nome bordado sobre a inicial.',m:'bolsa',col:'#23263d',n:'Anthony',mot:'nome'},
+ {f:'bolsa-tiracolo-rosa.jpg',t:'Bolsa tiracolo rosa',c:'Bolsas',d:'Rosa, com coração de flores, laço e nome bordados em tom sobre tom.',m:'tiracolo',col:'#e7a9b8',n:'Serena',mot:'brasao'},
+ {f:'mochila-marinho-laco.jpg',t:'Mochila com laço',c:'Mochilas',d:'Azul-marinho, com laço listrado removível, bolso frontal e plaquinha do ateliê.',m:'mochila',col:'#23263d',n:'',mot:'nome'},
+ {f:'bolsa-azul-nome.jpg',t:'Bolsa com nome',c:'Bolsas',d:'Azul, estruturada, com alça e nome bordado na lateral.',m:'viagem',col:'#3f5fb0',n:'Lucas',mot:'nome'},
+ {f:'bolsa-preta-bordado-dourado.jpg',t:'Bolsa preta com bordado dourado',c:'Bolsas',d:'Preta, com alça larga e letras clássicas bordadas em linha dourada.',m:'viagem',col:'#2a2624',n:'Plena Paz',mot:'nome',th:'#d9b064'},
+ {f:'necessaire-azul-bordada.jpg',t:'Necessaire bordada',c:'Necessaires',d:'Azul-lavanda, com nome bordado em letra cursiva e zíper reforçado.',m:'frasqueira',col:'#6f86cf',n:'Maria Eduarda',mot:'nome'},
+ {f:'necessaire-preta-rosa.jpg',t:'Necessaire para professora',c:'Necessaires',d:'Preta, com zíper e alça rosé e bordado no mesmo tom. Um presente que marca.',m:'frasqueira',col:'#2a2624',n:'Prof.ª Juliana',mot:'nome'},
+ {f:'necessaire-preta-dourada.jpg',t:'Necessaire preta e dourada',c:'Necessaires',d:'Preta, com nome bordado em linha dourada. Elegante para dar de presente.',m:'frasqueira',col:'#2a2624',n:'Prof.ª Roseli',mot:'nome',th:'#d9b064'}
+];
+const CORES=[['Creme','#efe6d8'],['Rosé','#e7b0bb'],['Framboesa','#d6336c'],['Lilás','#c5b5d6'],['Verde-água','#2f8580'],['Preto','#2a2624']];
+const LINHAS=[['Automática',''],['Dourada','#d9b064'],['Branca','#fbf6ef'],['Rosa','#c96b80'],['Preta','#2a2624']];
+const MODELOS=[['bolsa','Bolsa de mão'],['tiracolo','Tiracolo'],['mochila','Mochila'],['sling','Sling'],['viagem','Viagem']];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root=document.documentElement;
+const fontsReady=(document.fonts?Promise.all([document.fonts.load('60px "Great Vibes"'),document.fonts.load('italic 600 60px "Cormorant Garamond"')]):Promise.resolve()).catch(()=>{});
+
+/* ---------- claro / escuro e menu ---------- */
+try{if(localStorage.getItem('modo')==='escuro')root.dataset.modo='escuro'}catch(_){}
+$('#modo').addEventListener('click',()=>{const e=root.dataset.modo!=='escuro';if(e)root.dataset.modo='escuro';else delete root.dataset.modo;try{localStorage.setItem('modo',e?'escuro':'claro')}catch(_){}});
+$('#menu').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)});
+
+/* ---------- WhatsApp ---------- */
+const waUrl=t=>WHATSAPP?`https://wa.me/55${WHATSAPP}?text=${encodeURIComponent(t)}`:'#encomendar';
+$$('.wa-link').forEach(a=>a.href=waUrl('Oi, Sabrina! Vim pelo site e quero saber mais sobre as bolsas personalizadas.'));
+if(!WHATSAPP)$('#send').textContent='Preparar mensagem';
+
+/* ---------- páginas ---------- */
+const VIEWS=$$('.view').map(v=>v.dataset.view);
+function route(){
+  let v=location.hash.slice(1);if(!VIEWS.includes(v))v='inicio';
+  $$('.view').forEach(el=>el.hidden=el.dataset.view!==v);
+  $$('#links a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const view=$(`.view[data-view="${v}"]`);document.title=view.dataset.title;
+  const slot=view.querySelector('[data-slot]');if(slot){slot.appendChild($('#studio'))}
+  $('#studio').style.display=slot?'grid':'none';
+  $('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
+  window.scrollTo(0,0);
+  if(studio)studio.resize();
+}
+addEventListener('hashchange',route);
+
+/* ---------- motor 3D ---------- */
+const HAS3D=(()=>{try{return !!window.THREE&&!!document.createElement('canvas').getContext('webgl')}catch(_){return false}})();
+let K=null;
+function init3D(){
+  if(K)return K;const T=THREE;
+  const L=h=>new T.Color(h).convertSRGBToLinear();
+  const gc=document.createElement('canvas');gc.width=gc.height=256;const gx=gc.getContext('2d');
+  for(let i=0;i<9000;i++){gx.fillStyle=`rgba(255,255,255,${Math.random()*.5})`;gx.fillRect(Math.random()*256,Math.random()*256,1.6,1.6)}
+  const grain=new T.CanvasTexture(gc);grain.wrapS=grain.wrapT=T.RepeatWrapping;grain.repeat.set(3,3);
+  K={T,L,grain,
+    gold:new T.MeshStandardMaterial({color:L('#d8b46a'),roughness:.28,metalness:.75,emissive:0x3a2a10,emissiveIntensity:.35}),
+    leather:c=>new T.MeshStandardMaterial({color:L(c),roughness:.58,bumpMap:grain,bumpScale:.004}),
+    satin:c=>new T.MeshStandardMaterial({color:L(c),roughness:.32})};
+  return K;
+}
+function lum(h){const c=parseInt(h.slice(1),16);return((c>>16&255)*.3+(c>>8&255)*.59+(c&255)*.11)/255}
+function autoThread(col){return lum(col)>.62?'#b85a70':(lum(col)<.25?'#d9b064':'#fbf6ef')}
+function roundPoly(pts,r){
+  const T=K.T,s=new T.Shape(),n=pts.length;
+  for(let i=0;i<n;i++){const p=pts[i],a=pts[(i+n-1)%n],b=pts[(i+1)%n];
+    const da=Math.hypot(a[0]-p[0],a[1]-p[1]),db=Math.hypot(b[0]-p[0],b[1]-p[1]),ra=Math.min(r,da/2.2),rb=Math.min(r,db/2.2);
+    const p1=[p[0]+(a[0]-p[0])/da*ra,p[1]+(a[1]-p[1])/da*ra],p2=[p[0]+(b[0]-p[0])/db*rb,p[1]+(b[1]-p[1])/db*rb];
+    if(i===0)s.moveTo(p1[0],p1[1]);else s.lineTo(p1[0],p1[1]);s.quadraticCurveTo(p[0],p[1],p2[0],p2[1])}
+  s.closePath();return s;
+}
+function slab(pts,r,depth,mat){
+  const T=K.T,g=new T.ExtrudeGeometry(roundPoly(pts,r),{depth,bevelEnabled:true,bevelThickness:.1,bevelSize:.08,bevelSegments:6,curveSegments:18});
+  g.translate(0,0,-depth/2);g.computeBoundingBox();const m=new T.Mesh(g,mat);m.userData.front=g.boundingBox.max.z;return m;
+}
+function bounds(pts){const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);return{x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)}}
+/* pinta o bordado numa placa colada na frente de "mesh" */
+function face(g,mesh,pts,paint){
+  const T=K.T,b=bounds(pts),S=300,W=Math.round((b.x1-b.x0)*S),H=Math.round((b.y1-b.y0)*S);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const P=(x,y)=>[(x-b.x0)*S,(b.y1-y)*S];
+  paint(c,P,S);
+  const tx=new T.CanvasTexture(cv);tx.encoding=T.sRGBEncoding;tx.anisotropy=4;
+  const pl=new T.Mesh(new T.PlaneGeometry(b.x1-b.x0,b.y1-b.y0),new T.MeshStandardMaterial({map:tx,transparent:true,roughness:.85,polygonOffset:true,polygonOffsetFactor:-2}));
+  pl.position.set((b.x0+b.x1)/2,(b.y0+b.y1)/2,mesh.position.z+mesh.userData.front+.006);g.add(pl);return pl;
+}
+/* desenhos de bordado */
+function stitch(c,P,pts,tc){c.save();c.setLineDash([13,10]);c.lineWidth=4;c.strokeStyle=tc;c.globalAlpha=.9;c.beginPath();pts.forEach((p,i)=>{const q=P(p[0],p[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.closePath();c.stroke();c.restore()}
+function script(c,P,S,txt,x,y,h,maxW,tc,font){
+  const q=P(x,y);let fs=h*S;const f=font||'"Great Vibes", cursive';c.font=`${font?'italic 600 ':''}${fs}px ${f}`;
+  while(c.measureText(txt).width>maxW*S&&fs>20){fs-=4;c.font=`${font?'italic 600 ':''}${fs}px ${f}`}
+  c.save();c.fillStyle=tc;c.textAlign='center';c.textBaseline='middle';c.shadowColor='rgba(0,0,0,.28)';c.shadowOffsetY=2;c.shadowBlur=3;c.fillText(txt,q[0],q[1]);c.restore();
+}
+function ramos(c,P,S,x,y,w,tc){
+  c.save();c.strokeStyle=tc;c.fillStyle=tc;c.lineWidth=Math.max(2,S*.012);
+  [-1,1].forEach(s=>{const a=P(x+s*w*.08,y),b=P(x+s*w*.5,y+w*.12),m=P(x+s*w*.32,y-w*.08);
+    c.beginPath();c.moveTo(a[0],a[1]);c.quadraticCurveTo(m[0],m[1],b[0],b[1]);c.stroke();
+    for(let i=0;i<5;i++){const t=.15+i*.18,px=a[0]+(b[0]-a[0])*t,py=a[1]+(b[1]-a[1])*t+(m[1]-a[1])*.6*Math.sin(t*Math.PI);
+      c.beginPath();c.ellipse(px,py-S*.035,S*.018,S*.04,s*.6,0,7);c.fill()}
+    c.beginPath();c.arc(b[0],b[1],S*.03,0,7);c.fill()});
+  c.restore();
+}
+function borboleta(c,P,S,x,y,s,tc){
+  const q=P(x,y),u=s*S;c.save();c.translate(q[0],q[1]);c.strokeStyle=tc;c.fillStyle=tc;c.lineWidth=Math.max(2,u*.05);
+  [[-1,-1,.55,.42],[1,-1,.55,.42],[-1,1,.38,.3],[1,1,.38,.3]].forEach(([sx,sy,rx,ry])=>{c.beginPath();c.ellipse(sx*u*.42,sy*u*.28,rx*u,ry*u,sx*sy*.5,0,7);c.globalAlpha=.25;c.fill();c.globalAlpha=1;c.stroke()});
+  c.beginPath();c.ellipse(0,0,u*.07,u*.45,0,0,7);c.fill();
+  c.beginPath();c.moveTo(0,-u*.4);c.quadraticCurveTo(-u*.15,-u*.75,-u*.3,-u*.8);c.moveTo(0,-u*.4);c.quadraticCurveTo(u*.15,-u*.75,u*.3,-u*.8);c.stroke();c.restore();
+}
+function brasao(c,P,S,x,y,r,tc){
+  const q=P(x,y),R=r*S;c.save();c.fillStyle=tc;c.strokeStyle=tc;c.lineWidth=Math.max(2,S*.01);
+  for(let i=0;i<22;i++){const a=Math.PI*.62+i*(Math.PI*1.76/21),px=q[0]+Math.cos(a)*R,py=q[1]+Math.sin(a)*R;c.beginPath();c.ellipse(px,py,S*.02,S*.045,a,0,7);c.fill()}
+  c.beginPath();c.arc(q[0],q[1],R*.9,Math.PI*.6,Math.PI*2.4);c.stroke();
+  c.beginPath();c.ellipse(q[0]-R*.18,q[1]+R*.95,R*.16,R*.08,-.3,0,7);c.ellipse(q[0]+R*.18,q[1]+R*.95,R*.16,R*.08,.3,0,7);c.stroke();c.restore();
+}
+function motif(c,P,S,o,b){ // b: área do bordado {cx,cy,w,h}
+  const {cx,cy,w,h}=b,tc=o.th;
+  if(o.mot==='borboleta'){borboleta(c,P,S,cx,cy+h*.2,h*.2,tc);script(c,P,S,o.n,cx,cy-h*.12,h*.3,w*.8,tc);ramos(c,P,S,cx,cy-h*.38,w*.62,tc)}
+  else if(o.mot==='brasao'){brasao(c,P,S,cx,cy+h*.1,Math.min(w,h)*.3,tc);script(c,P,S,(o.n||'S')[0],cx,cy+h*.1,h*.36,w*.4,tc,'"Cormorant Garamond", serif');script(c,P,S,o.n,cx,cy-h*.33,h*.22,w*.7,tc)}
+  else if(o.mot==='iniciais'){script(c,P,S,o.n,cx,cy+h*.06,h*.42,w*.8,tc,'"Cormorant Garamond", serif');ramos(c,P,S,cx,cy-h*.32,w*.6,tc)}
+  else{script(c,P,S,o.n,cx,cy+h*.08,h*.42,w*.82,tc);ramos(c,P,S,cx,cy-h*.3,w*.66,tc)}
+}
+function handles(g,y,R,zs,mat){const T=K.T;zs.forEach(z=>{const h=new T.Mesh(new T.TorusGeometry(R,.06,18,64,Math.PI),mat);h.position.set(0,y,z);g.add(h);
+  [-R,R].forEach(x=>{const r=new T.Mesh(new T.TorusGeometry(.085,.025,12,32),K.gold);r.position.set(x,y+.04,z);r.rotation.y=Math.PI/2;g.add(r)})})}
+function zipper(g,y,len,z){const T=K.T,zp=new T.Mesh(new T.BoxGeometry(len,.03,.05),K.gold);zp.position.set(0,y,z||0);g.add(zp);const p=new T.Mesh(new T.BoxGeometry(.07,.2,.03),K.gold);p.position.set(len*.36,y-.09,(z||0)+.04);g.add(p)}
+function strap(g,pts,mat,r){const T=K.T,cv=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)));g.add(new T.Mesh(new T.TubeGeometry(cv,90,r||.05,10,false),mat));
+  [pts[0],pts[pts.length-1]].forEach(p=>{const ring=new T.Mesh(new T.TorusGeometry(.08,.024,12,32),K.gold);ring.position.set(p[0],p[1],p[2]);g.add(ring)})}
+function laco(g,x,y,z,col){const T=K.T,m=K.satin(col);[-1,1].forEach(s=>{const l=new T.Mesh(new T.TorusGeometry(.17,.055,12,32),m);l.scale.set(1.25,.8,.6);l.position.set(x+s*.2,y,z);l.rotation.z=s*.25;g.add(l);
+  const t=new T.Mesh(new T.BoxGeometry(.09,.4,.03),m);t.position.set(x+s*.12,y-.26,z);t.rotation.z=s*.35;g.add(t)});const k=new T.Mesh(new T.SphereGeometry(.08,16,12),m);k.position.set(x,y,z+.02);g.add(k)}
+
+/* modelos: cada um devolve um grupo com a base em y=0 */
+function makeBag(o){
+  init3D();const T=K.T,g=new T.Group(),mat=K.leather(o.col);o={...o,th:o.th||autoThread(o.col)};
+  const bag=(pts,r,d)=>{const m=slab(pts,r,d,mat);g.add(m);return m};
+  const inset=(pts,k)=>{const b=bounds(pts),cx=(b.x0+b.x1)/2,cy=(b.y0+b.y1)/2;return pts.map(p=>[cx+(p[0]-cx)*(1-k/((b.x1-b.x0)/2)),cy+(p[1]-cy)*(1-k/((b.y1-b.y0)/2))])};
+  const front=(m,pts,area)=>face(g,m,pts,(c,P,S)=>{stitch(c,P,inset(pts,.13),o.th);motif(c,P,S,o,area)});
+  if(o.m==='mochila'){
+    const pts=[[-1,0],[1,0],[1,2.5],[-1,2.5]],m=bag(pts,.5,1);
+    const pp=[[-.75,.22],[.75,.22],[.75,1.3],[-.75,1.3]],pk=slab(pp,.25,.22,mat);pk.position.z=m.userData.front-pk.geometry.boundingBox.min.z-.03;g.add(pk);
+    face(g,pk,pp,(c,P,S)=>{stitch(c,P,inset(pp,.1),o.th);motif(c,P,S,o,{cx:0,cy:.76,w:1.4,h:.95})});
+    face(g,m,[[-1,1.45],[1,1.45],[1,2.4],[-1,2.4]],(c,P)=>{stitch(c,P,[[-.82,1.55],[.82,1.55],[.82,2.3],[-.82,2.3]],o.th)});
+    laco(g,0,1.62,m.userData.front+.06,'#e9a3b4');
+    const h=new T.Mesh(new T.TorusGeometry(.28,.05,14,40,Math.PI),mat);h.position.set(0,2.55,0);g.add(h);zipper(g,2.57,1.3);
+  }else if(o.m==='tiracolo'){
+    const pts=[[-1.25,0],[1.25,0],[1.25,1.75],[-1.25,1.75]],m=bag(pts,.42,.62);front(m,pts,{cx:0,cy:.88,w:2.2,h:1.5});
+    strap(g,[[-1.12,1.7,0],[-1.35,2.7,0],[0,3.4,0],[1.35,2.7,0],[1.12,1.7,0]],mat,.045);zipper(g,1.83,2.0);
+  }else if(o.m==='sling'){
+    const pts=[[-1.05,0],[1.05,0],[1.45,.85],[1.15,1.55],[-1.15,1.55],[-1.45,.85]],m=bag(pts,.38,.55);front(m,pts,{cx:0,cy:.78,w:2.2,h:1.3});
+    strap(g,[[-1.1,1.45,0],[-1.6,2.6,0],[0,3.5,0],[1.6,2.6,0],[1.1,1.45,0]],mat,.06);zipper(g,1.63,1.9);
+  }else if(o.m==='viagem'){
+    const pts=[[-1.6,0],[1.6,0],[1.6,1.6],[-1.6,1.6]],m=bag(pts,.45,1.1);front(m,pts,{cx:0,cy:.8,w:2.8,h:1.35});
+    handles(g,1.66,.58,[.38,-.38],mat);zipper(g,1.69,2.8);
+  }else if(o.m==='frasqueira'){
+    const pts=[[-1.25,0],[1.25,0],[1.25,1.45],[-1.25,1.45]],m=bag(pts,.22,1.25);front(m,pts,{cx:0,cy:.72,w:2.2,h:1.25});
+    handles(g,1.53,.5,[0],mat);zipper(g,1.54,2.1,.4);
+  }else{
+    const pts=[[-1.3,0],[1.3,0],[1.1,1.8],[-1.1,1.8]],m=bag(pts,.26,.78);front(m,pts,{cx:0,cy:.88,w:2.1,h:1.55});
+    handles(g,1.86,.6,[.3,-.3],mat);zipper(g,1.88,1.9);
+  }
+  return g;
+}
+function lights(S){const T=K.T;S.add(new T.HemisphereLight(0xfff4ec,0x7d6c66,.75));const k=new T.DirectionalLight(0xfff0e0,1.3);k.position.set(3,5,6);S.add(k);const r=new T.DirectionalLight(0xe8e4ff,.7);r.position.set(-5,2,-4);S.add(r)}
+function shadowMesh(w,d){const T=K.T,cv=document.createElement('canvas');cv.width=cv.height=128;const x=cv.getContext('2d'),gr=x.createRadialGradient(64,64,4,64,64,62);gr.addColorStop(0,'rgba(40,10,20,.4)');gr.addColorStop(1,'rgba(40,10,20,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);
+  const m=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;return m}
+function dispose(o){o.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material){if(x.material.map)x.material.map.dispose();if(x.material!==K.gold)x.material.dispose()}})}
+
+/* ---------- fotos da vitrine: foto real se existir, senão bolsa 3D renderizada ---------- */
+function tryPhoto(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(src);i.onerror=()=>r(null);i.src=src})}
+async function resolveFotos(){
+  await Promise.all(BOLSAS.map(async p=>{p.src=await tryPhoto('fotos/'+p.f)}));
+  const falta=BOLSAS.filter(p=>!p.src);
+  if(falta.length&&HAS3D){
+    await fontsReady;init3D();const T=K.T;
+    let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})}catch(_){R=null}
+    if(R){R.setPixelRatio(1);R.setSize(640,800,false);R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;
+      const S=new T.Scene();lights(S);const C=new T.PerspectiveCamera(28,.8,.1,80);
+            
+      for(const p of falta){
+        const g=makeBag(p),hold=new T.Group();hold.add(g);hold.rotation.y=-.42;S.add(hold);
+        const box=new T.Box3().setFromObject(hold),sz=box.getSize(new T.Vector3()),ct=box.getCenter(new T.Vector3());
+        const sh=shadowMesh(sz.x*1.5,sz.z*2.4+.6);sh.position.set(ct.x,box.min.y+.002,ct.z);S.add(sh);
+        const fov=C.fov*Math.PI/180,dist=Math.max(sz.y/.62,sz.x/.8/C.aspect)/(2*Math.tan(fov/2))+sz.z/2;
+        C.position.set(ct.x+dist*.08,ct.y+sz.y*.22,ct.z+dist);C.lookAt(ct.x,ct.y-sz.y*.04,ct.z);
+        R.setClearColor(0,0);R.render(S,C);p.src=R.domElement.toDataURL('image/webp',.92);p.r3d=true;
+        S.remove(hold);S.remove(sh);dispose(hold);dispose(sh);
+        await new Promise(r=>setTimeout(r,0));
+      }
+      R.dispose();try{R.forceContextLoss()}catch(_){}
+    }
+  }
+}
+
+/* ---------- vitrine ---------- */
+const cats=['Todas',...new Set(BOLSAS.map(p=>p.c))];let cat='Todas';
+$('#chips').innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
+const card=p=>`<article class="card"><div class="ph${p.src?'':' wait'}"><span class="badge">Feita sob encomenda</span>${p.src?`<img src="${p.src}" alt="${esc(p.t)}">`:''}</div><div class="tx"><span class="tag">${esc(p.c)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><a class="btn ghost" href="#encomendar" data-quero="${esc(p.t)}">Quero uma assim</a></div></article>`;
+function renderCards(){
+  $('#grid').innerHTML=BOLSAS.filter(p=>cat==='Todas'||p.c===cat).map(card).join('');
+  $('#destaques').innerHTML=BOLSAS.slice(0,3).map(card).join('');
+  $('#note').hidden=!BOLSAS.some(p=>p.r3d);
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.textContent;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCards()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-quero]');if(!a)return;const p=BOLSAS.find(x=>x.t===a.dataset.quero);if(!p)return;
+  $('#f-det').value=`Vi a "${p.t}" no site e quero uma parecida.`;const op=[...$('#f-peca').options].find(o=>p.t.toLowerCase().includes(o.text.toLowerCase().split(' ').pop()));if(op)$('#f-peca').value=op.text});
+if(!reduce)document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');$$('.card').forEach(x=>{if(x!==c)x.style.transform=''});if(!c||e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*9}deg) rotateX(${-y*9}deg) translateZ(6px)`});
+renderCards();resolveFotos().then(renderCards);
+{const one=BOLSAS.map(p=>`<a href="#bolsas" tabindex="-1"><img src="fotos/${esc(p.f)}" alt="${esc(p.t)}" loading="lazy"></a>`).join('');$('#track').innerHTML=one+one}
+
+/* ---------- retrato do Sobre: usa fotos/sabrina.jpg se existir ---------- */
+tryPhoto('fotos/sobre-bordado-dourado.jpg').then(s=>{if(s)$('#retrato').innerHTML=`<img src="${s}" alt="Bolsa preta com bordado dourado feita no ateliê">`});
+
+/* ---------- estúdio 3D ---------- */
+const st={m:'bolsa',col:CORES[0][1],cor:CORES[0][0],th:'',n:'Helena'};
+$('#modelos').innerHTML=MODELOS.map(([k,n])=>`<button class="chip" type="button" data-m="${k}" aria-pressed="${k===st.m}">${n}</button>`).join('');
+$('#sws').innerHTML=CORES.map(([n,h],i)=>`<button class="sw" type="button" style="background:${h}" aria-label="${n}" title="${n}" aria-pressed="${i===0}" data-h="${h}" data-n="${n}"></button>`).join('');
+$('#linhas').innerHTML=LINHAS.map(([n,h],i)=>`<button class="chip" type="button" data-h="${h}" aria-pressed="${i===0}">${n}</button>`).join('');
+let studio=null;
+function syncForm(){$('#f-cor').value=st.cor;$('#f-bordado').value=st.n;const nm=MODELOS.find(x=>x[0]===st.m)[1];const op=[...$('#f-peca').options].find(o=>o.text.toLowerCase().includes(nm.toLowerCase()));if(op)$('#f-peca').value=op.text}
+$('#modelos').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;$$('#modelos .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));st.m=b.dataset.m;syncForm();studio&&studio.rebuild()});
+$('#sws').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;$$('#sws .sw').forEach(x=>x.setAttribute('aria-pressed',x===b));st.col=b.dataset.h;st.cor=b.dataset.n;syncForm();studio&&studio.rebuild()});
+$('#linhas').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('#linhas .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));st.th=b.dataset.h;studio&&studio.rebuild()});
+let nt;$('#nome3d').addEventListener('input',e=>{st.n=e.target.value.trim()||'Seu nome';syncForm();clearTimeout(nt);nt=setTimeout(()=>studio&&studio.rebuild(),120)});
+$('#querEssa').addEventListener('click',()=>{syncForm();$('#f-det').value=`Montei no site: ${MODELOS.find(x=>x[0]===st.m)[1]}, cor ${st.cor}, linha ${LINHAS.find(x=>x[1]===st.th)[0].toLowerCase()}, nome "${st.n}".`;location.hash='encomendar'});
+syncForm();
+
+function startStudio(){
+  const stage=$('#stage');
+  if(!HAS3D){stage.classList.add('off');return}
+  init3D();const T=K.T;let R;
+  try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(_){stage.classList.add('off');return}
+  R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;
+  stage.prepend(R.domElement);
+  const S=new T.Scene(),C=new T.PerspectiveCamera(32,1,.1,60);C.position.set(0,.5,9.4);C.lookAt(0,.3,0);lights(S);
+  const holder=new T.Group();S.add(holder);
+  const sh=shadowMesh(4.4,1.7);sh.position.y=-1.15;S.add(sh);
+  // carretel, agulha, linha e pérolas
+  const deco=new T.Group();S.add(deco);
+  const wood=new T.MeshStandardMaterial({color:K.L('#e8c99a'),roughness:.7}),thr=new T.MeshStandardMaterial({color:K.L('#f0a52c'),roughness:.8});
+  const spool=new T.Group();spool.add(new T.Mesh(new T.CylinderGeometry(.26,.26,.5,32),thr));
+  [.27,-.27].forEach(y=>{const c=new T.Mesh(new T.CylinderGeometry(.36,.36,.06,32),wood);c.position.y=y;spool.add(c)});
+  spool.position.set(-2.45,-.6,.3);spool.rotation.set(.3,0,.35);deco.add(spool);
+  const needle=new T.Mesh(new T.CylinderGeometry(.018,.004,1.1,12),new T.MeshStandardMaterial({color:0xe3e3e8,metalness:.9,roughness:.2}));needle.position.set(2.35,1.55,.4);needle.rotation.z=-.7;deco.add(needle);
+  const eye=new T.Vector3(2.35-Math.sin(.7)*.5,1.55+Math.cos(.7)*.5,.4);
+  deco.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(-2.2,-.4,.5),new T.Vector3(-1.9,1.9,1),new T.Vector3(.2,2.45,.8),eye]),120,.013,8,false),thr));
+  const pearl=new T.MeshStandardMaterial({color:K.L('#faf4ec'),roughness:.25,metalness:.1});
+  [[2.1,-.85,.9,.11],[2.45,-.6,.5,.08],[-2.05,1.3,-.4,.09],[-2.6,.5,.8,.07]].forEach(([x,y,z,s])=>{const p=new T.Mesh(new T.SphereGeometry(s,24,16),pearl);p.position.set(x,y,z);deco.add(p)});
+  let model=null;
+  function rebuild(){
+    if(model){holder.remove(model);dispose(model)}
+    model=makeBag({m:st.m,col:st.col,n:st.n,th:st.th,mot:st.m==='viagem'||st.m==='sling'?'nome':'nome'});
+    const box=new T.Box3().setFromObject(model),sz=box.getSize(new T.Vector3()),s=Math.min(2.5/sz.y,3.1/sz.x);
+    model.scale.setScalar(s);model.position.set(0,-1.15-box.min.y*s,0);holder.add(model);
+  }
+  let rotY=-.35,vel=0,drag=false,lx=0,vis=true;
+  stage.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;stage.setPointerCapture(e.pointerId);stage.style.cursor='grabbing'});
+  stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;rotY+=dx*.01;vel=dx*.01});
+  const up=()=>{drag=false;stage.style.cursor=''};stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+  function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.position.z=w/h<1.05?10.6:9.4;C.updateProjectionMatrix()}
+  const ro=new ResizeObserver(resize);ro.observe(stage);
+  const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting});io.observe(stage);
+  const clock=new T.Clock();
+  (function loop(){requestAnimationFrame(loop);if(!vis||!stage.clientWidth)return;const t=clock.getElapsedTime();
+    if(!drag){vel*=.94;rotY+=vel;if(!reduce)rotY+=(Math.sin(t*.45)*.45-.2-rotY)*.012}
+    holder.rotation.y=rotY;holder.position.y=reduce?0:Math.sin(t*1.1)*.05;
+    if(!reduce){deco.rotation.y=Math.sin(t*.3)*.06;spool.rotation.y=t*.4}
+    R.render(S,C)})();
+  rebuild();fontsReady.then(rebuild);
+  studio={rebuild,resize};
+}
+route();startStudio();
+
+/* ---------- pedido ---------- */
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();const v=id=>$('#'+id).value.trim();
+  const msg=['Oi, Sabrina! Quero encomendar uma bolsa.',v('f-nome')&&`Nome: ${v('f-nome')}`,`Modelo: ${v('f-peca')}`,v('f-bordado')&&`Bordado: ${v('f-bordado')}`,v('f-cor')&&`Cor: ${v('f-cor')}`,v('f-quando')&&`Ocasião/prazo: ${v('f-quando')}`,v('f-det')&&`Detalhes: ${v('f-det')}`].filter(Boolean).join('\n');
+  const out=$('#out');out.textContent=msg;out.classList.add('on');
+  if(WHATSAPP){location.href=waUrl(msg);return}
+  try{navigator.clipboard.writeText(msg).then(()=>$('#send').textContent='Mensagem copiada',()=>$('#send').textContent='Copie a mensagem abaixo')}catch(_){$('#send').textContent='Copie a mensagem abaixo'}
+  $('#ig').textContent='Colar no direct do Instagram';
+});
+}
+</script>
+</body>
+</html>
